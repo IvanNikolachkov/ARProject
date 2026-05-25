@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: 8a1c4cc253581de4a99c580ca2a89700
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - trackedImageManager: {instanceID: 0}
+  - characterPrefab: {fileID: 2049617843022666174, guid: 809078eb46c2b574b92b61aa2b7759d3, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
