@@ -18,7 +18,6 @@ public class CardTracker : MonoBehaviour
 
     [Header("Debug Settings")]
     [Tooltip("Enable to print tracking transitions in the console")]
-    public bool enableDebugLogs = true;
 
     private HashSet<string> consumedMarkers = new HashSet<string>();
     
@@ -64,13 +63,9 @@ public class CardTracker : MonoBehaviour
 
     private void HandleTrackingTransitions(bool aceSeen)
     {
-        if (aceSeen && !prevAceSeen)
+
+        if (!aceSeen && prevAceSeen)
         {
-            if (enableDebugLogs) Debug.Log("[CardTracker] Ace card detected/entered camera frame!");
-        }
-        else if (!aceSeen && prevAceSeen)
-        {
-            if (enableDebugLogs) Debug.Log("[CardTracker] Ace card lost/removed. Resetting consumption state.");
             if (consumedMarkers.Contains("Ace"))
             {
                 consumedMarkers.Remove("Ace");
@@ -114,7 +109,6 @@ public class CardTracker : MonoBehaviour
         if (!consumedMarkers.Contains("Ace"))
         {
             consumedMarkers.Add("Ace");
-            if (enableDebugLogs) Debug.Log("[CardTracker] Ace marker consumed! It won't trigger again until removed from view.");
         }
     }
 
@@ -145,7 +139,6 @@ public class CardTracker : MonoBehaviour
     {
         if (!objectsSpawned)
         {
-            if (enableDebugLogs) Debug.Log("[CardTracker] King detected! Spawning environment...");
             spawnedCharacter = Instantiate(characterPrefab, image.transform);
             spawnedCharacter.transform.localPosition = Vector3.zero;
             spawnedCharacter.transform.localRotation = Quaternion.identity;

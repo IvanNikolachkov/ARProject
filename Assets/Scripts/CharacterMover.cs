@@ -41,7 +41,6 @@ public class CharacterMover : MonoBehaviour
                 PirateCoin[] remainingCoins = Object.FindObjectsByType<PirateCoin>(FindObjectsSortMode.None);
                 if (remainingCoins.Length == 0)
                 {
-                    Debug.Log("[CharacterMover] All coins collected! Victory!");
                     if (animator != null) animator.SetTrigger("Victory");
                 }
             }
@@ -86,7 +85,6 @@ public class CharacterMover : MonoBehaviour
         {
             targetCoin = nearest;
             arrivalWaitTimer = 0;
-            Debug.Log($"[CharacterMover] New Target: Coin at {targetCoin.transform.position}");
         }
     }
 
@@ -117,14 +115,9 @@ public class CharacterMover : MonoBehaviour
                 arrivalWaitTimer += Time.deltaTime;
                 bool aceIsReady = CardTracker.Instance != null && CardTracker.Instance.IsAceTracked;
 
-                if (Time.frameCount % 60 == 0)
-                {
-                    Debug.Log($"[CharacterMover] Waiting at Coin. Pause: {arrivalWaitTimer:F1}/0.5s. Ace Ready: {aceIsReady}");
-                }
 
                 if (arrivalWaitTimer >= ARRIVAL_PAUSE && aceIsReady)
                 {
-                    Debug.Log("[CharacterMover] Triggering pickup!");
                     if (animator != null) animator.SetTrigger("Take");
                     if (CardTracker.Instance != null) CardTracker.Instance.ConsumeAceDetection();
                     isCollecting = true;
